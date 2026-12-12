@@ -8,6 +8,6 @@ package model;
  *
  * @author vicen
  */
-public class Mascota {
+public abstract class Mascota implements Calculable{
     
 }
