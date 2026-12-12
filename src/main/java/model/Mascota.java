@@ -12,4 +12,11 @@ public abstract class Mascota implements Calculable{
     
     public abstract String obtenerDetalle();
     
+    private int idMascota;
+    private String nombre;
+    private String especie;
+    private int edad;
+    private double peso;
+    private Dueno dueno;
+    
 }
