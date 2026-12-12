@@ -9,5 +9,4 @@ package model;
  * @author vicen
  */
 public class Perro {
-    
 }
