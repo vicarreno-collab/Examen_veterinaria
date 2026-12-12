@@ -10,4 +10,6 @@ package model;
  */
 public abstract class Mascota implements Calculable{
     
+    public abstract String obtenerDetalle();
+    
 }
