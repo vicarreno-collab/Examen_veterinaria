@@ -9,5 +9,10 @@ package model;
  * @author vicen
  */
 public class Dueno {
-    
+    private int idDueno;
+    private String rut;
+    private String nombre;
+    private String telefono;
+    private String correo;
+  
 }
