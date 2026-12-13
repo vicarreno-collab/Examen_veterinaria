@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
   <Properties>
     <Property name="defaultCloseOperation" type="int" value="3"/>
   </Properties>
@@ -331,21 +331,18 @@
                               <EmptySpace min="-2" pref="55" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="resultado_operacion_mascota" min="-2" pref="136" max="-2" attributes="0"/>
-                                  <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                                      <Component id="bulean_interior_g" min="-2" pref="256" max="-2" attributes="0"/>
-                                      <Group type="102" alignment="0" attributes="0">
-                                          <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="1" attributes="0">
-                                              <Component id="borrar_mascota" min="-2" pref="101" max="-2" attributes="0"/>
-                                              <Component id="agregar_mascota" min="-2" pref="101" max="-2" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace max="32767" attributes="0"/>
-                                          <Component id="actualizar_mascota" min="-2" pref="101" max="-2" attributes="0"/>
+                                  <Group type="102" alignment="0" attributes="0">
+                                      <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
+                                      <Group type="103" groupAlignment="1" attributes="0">
+                                          <Component id="borrar_mascota" min="-2" pref="101" max="-2" attributes="0"/>
+                                          <Component id="agregar_mascota" min="-2" pref="101" max="-2" attributes="0"/>
                                       </Group>
+                                      <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
+                                      <Component id="actualizar_mascota" min="-2" pref="101" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="103" alignment="0" groupAlignment="1" attributes="0">
                                       <Component id="input_borrar_id_m" min="-2" pref="172" max="-2" attributes="0"/>
-                                      <Group type="102" attributes="0">
+                                      <Group type="102" alignment="1" attributes="0">
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Component id="nombre_mascota" min="-2" pref="52" max="-2" attributes="0"/>
                                               <Component id="tipo_mascota" min="-2" pref="52" max="-2" attributes="0"/>
@@ -366,6 +363,7 @@
                                               <Component id="combo_tamaño_p_mascota" min="-2" pref="172" max="-2" attributes="0"/>
                                           </Group>
                                       </Group>
+                                      <Component id="bulean_interior_g" alignment="0" min="-2" pref="196" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
@@ -452,7 +450,7 @@
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="bulean_interior_g" min="-2" max="-2" attributes="0"/>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="3" attributes="0">
+                              <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="agregar_mascota" alignment="0" min="-2" pref="41" max="-2" attributes="0"/>
                                   <Component id="actualizar_mascota" alignment="0" min="-2" pref="41" max="-2" attributes="0"/>
                               </Group>
@@ -558,11 +556,6 @@
               <AuxValues>
                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
               </AuxValues>
-            </Component>
-            <Component class="javax.swing.JCheckBox" name="bulean_interior_g">
-              <Properties>
-                <Property name="text" type="java.lang.String" value="Vive solo en interior? (gato)"/>
-              </Properties>
             </Component>
             <Container class="javax.swing.JScrollPane" name="jScrollPane2">
               <AuxValues>
@@ -675,6 +668,11 @@
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="input_borrar_id_m">
+            </Component>
+            <Component class="javax.swing.JRadioButton" name="bulean_interior_g">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Vive solo en interior? (gato)"/>
+              </Properties>
             </Component>
           </SubComponents>
         </Container>
