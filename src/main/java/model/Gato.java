@@ -8,7 +8,7 @@ package model;
  *
  * @author vicen
  */
-public class Gato {
+public class Gato  {
     private String interior;
     
 }
