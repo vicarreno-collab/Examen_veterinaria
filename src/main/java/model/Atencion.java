@@ -9,5 +9,11 @@ package model;
  * @author vicen
  */
 public class Atencion {
+    private int idAtenciones;
+    private String motivo;
+    private String diagnostico;
+    private int valor;
+    private int idMascota;
+    private String createdAt;
     
 }

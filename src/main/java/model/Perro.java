@@ -9,4 +9,6 @@ package model;
  * @author vicen
  */
 public class Perro {
+    private String raza;
+    private String tamano;
 }

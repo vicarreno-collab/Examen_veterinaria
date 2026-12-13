@@ -9,5 +9,5 @@ package model;
  * @author vicen
  */
 public interface Calculable {
-    
+    int calcularCostoConsulta();
 }
