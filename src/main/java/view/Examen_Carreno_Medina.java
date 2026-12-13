@@ -64,7 +64,6 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
         combo_dueño_mascota = new javax.swing.JComboBox<>();
         tamaño_p_mascota = new javax.swing.JLabel();
         combo_tamaño_p_mascota = new javax.swing.JComboBox<>();
-        bulean_interior_g = new javax.swing.JCheckBox();
         jScrollPane2 = new javax.swing.JScrollPane();
         tabla_mascota = new javax.swing.JTable();
         buscar_id_m = new javax.swing.JLabel();
@@ -78,6 +77,7 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
         borrar_mascota = new javax.swing.JButton();
         resultado_operacion_mascota = new javax.swing.JLabel();
         input_borrar_id_m = new javax.swing.JTextField();
+        bulean_interior_g = new javax.swing.JRadioButton();
         jPanel3 = new javax.swing.JPanel();
         titulo_atenciones = new javax.swing.JLabel();
         titulo_tabla = new javax.swing.JLabel();
@@ -264,8 +264,6 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
 
         combo_tamaño_p_mascota.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        bulean_interior_g.setText("Vive solo en interior? (gato)");
-
         tabla_mascota.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null},
@@ -295,6 +293,8 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
 
         resultado_operacion_mascota.setText("Resultado Operacion: ");
 
+        bulean_interior_g.setText("Vive solo en interior? (gato)");
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -305,15 +305,13 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                         .addGap(55, 55, 55)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(resultado_operacion_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(bulean_interior_g, javax.swing.GroupLayout.PREFERRED_SIZE, 256, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
-                                    .addGap(21, 21, 21)
-                                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                        .addComponent(borrar_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(agregar_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(actualizar_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(21, 21, 21)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(borrar_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(agregar_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(33, 33, 33)
+                                .addComponent(actualizar_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                 .addComponent(input_borrar_id_m, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGroup(jPanel2Layout.createSequentialGroup()
@@ -333,7 +331,8 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                                         .addComponent(input_peso_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addComponent(combo_dueño_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addComponent(input_raza_p_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(combo_tamaño_p_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                                        .addComponent(combo_tamaño_p_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(bulean_interior_g, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createSequentialGroup()
@@ -399,7 +398,7 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(bulean_interior_g)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(agregar_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(actualizar_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(16, 16, 16)
@@ -603,7 +602,7 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
     private javax.swing.JLabel borrar_id_d;
     private javax.swing.JLabel borrar_id_m;
     private javax.swing.JButton borrar_mascota;
-    private javax.swing.JCheckBox bulean_interior_g;
+    private javax.swing.JRadioButton bulean_interior_g;
     private javax.swing.JButton buscar_dueño;
     private javax.swing.JLabel buscar_id_d;
     private javax.swing.JLabel buscar_id_m;
