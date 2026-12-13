@@ -110,7 +110,7 @@ public class DuenoDAO {
             pstmt.setString(2, d.getNombre());
             pstmt.setString(3, d.getTelefono());
             pstmt.setString(4, d.getCorreo());
-            pstmt.setInt(5, d.getIdDueno()); // El WHERE busca por este ID
+            pstmt.setInt(5, d.getIdDueno()); 
 
             int filasAfectadas = pstmt.executeUpdate();
 
@@ -162,7 +162,6 @@ public class DuenoDAO {
              PreparedStatement pstmt = con.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
 
-            // 3. Recorremos cada fila devuelta por la base de datos
             while (rs.next()) {
                 Object[] fila = new Object[5];
                 fila[0] = rs.getInt("id_duenos");
@@ -180,7 +179,7 @@ public class DuenoDAO {
     }
     
     public static void cargarComboDuenos(JComboBox<String> combo) {
-        combo.removeAllItems(); // Limpia opciones viejas para no duplicar
+        combo.removeAllItems(); 
         String sql = "SELECT id_duenos, nombre FROM duenos";
 
         try (Connection con = conectar();
