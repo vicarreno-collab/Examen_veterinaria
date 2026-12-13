@@ -15,5 +15,72 @@ public class Atencion {
     private int valor;
     private int idMascota;
     private String createdAt;
+
+    public Atencion() {
+    }
+
+    public Atencion(int idAtenciones, String motivo, String diagnostico, int valor, int idMascota, String createdAt) {
+        this.idAtenciones = idAtenciones;
+        this.motivo = motivo;
+        this.diagnostico = diagnostico;
+        this.valor = valor;
+        this.idMascota = idMascota;
+        this.createdAt = createdAt;
+    }
+
+    public int getIdAtenciones() {
+        return idAtenciones;
+    }
+
+    public void setIdAtenciones(int idAtenciones) {
+        this.idAtenciones = idAtenciones;
+    }
+
+    public String getMotivo() {
+        return motivo;
+    }
+
+    public void setMotivo(String motivo) {
+        this.motivo = motivo;
+    }
+
+    public String getDiagnostico() {
+        return diagnostico;
+    }
+
+    public void setDiagnostico(String diagnostico) {
+        this.diagnostico = diagnostico;
+    }
+
+    public int getValor() {
+        return valor;
+    }
+
+    public void setValor(int valor) {
+        this.valor = valor;
+    }
+
+    public int getIdMascota() {
+        return idMascota;
+    }
+
+    public void setIdMascota(int idMascota) {
+        this.idMascota = idMascota;
+    }
+
+    public String getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    @Override
+    public String toString() {
+        return "Atencion{" + "idAtenciones=" + idAtenciones + ", motivo=" + motivo + ", diagnostico=" + diagnostico + ", valor=" + valor + ", idMascota=" + idMascota + ", createdAt=" + createdAt + '}';
+    }
+    
+    
     
 }
