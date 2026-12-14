@@ -4,6 +4,12 @@
  */
 package view;
 
+import Controller.VeterinariaController;
+import model.Atencion;
+import model.Dueno;
+import model.Gato;
+import model.Mascota;
+import model.Perro;
 /**
  *
  * @author vicen
@@ -11,7 +17,7 @@ package view;
 public class Examen_Carreno_Medina extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Examen_Carreno_Medina.class.getName());
-
+    private final VeterinariaController controller = new VeterinariaController();
     /**
      * Creates new form Examen_Carreño_Medina
      */
