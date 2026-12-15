@@ -60,13 +60,14 @@
                                           <Component id="nombre_dueño" min="-2" pref="59" max="-2" attributes="0"/>
                                           <Component id="Telefono_dueño" alignment="0" min="-2" pref="59" max="-2" attributes="0"/>
                                       </Group>
-                                      <EmptySpace max="32767" attributes="0"/>
+                                      <EmptySpace pref="48" max="32767" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Component id="input_rut_dueño" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
                                           <Component id="input_nombre_dueño" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
                                           <Component id="input_telefono_dueño" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
                                           <Component id="input_correo_dueño" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
                                       </Group>
+                                      <EmptySpace min="-2" pref="77" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" attributes="0">
                                       <Group type="103" groupAlignment="0" attributes="0">
@@ -83,12 +84,10 @@
                                                   <Component id="input_borrar_id" min="-2" pref="173" max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
-                                          <Component id="resultado_operacion_dueño" alignment="0" min="-2" pref="132" max="-2" attributes="0"/>
                                       </Group>
-                                      <EmptySpace min="0" pref="6" max="32767" attributes="0"/>
+                                      <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
-                              <EmptySpace min="-2" pref="77" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
@@ -119,6 +118,11 @@
                           </Group>
                       </Group>
                   </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
+                      <Component id="resultado_operacion_dueño" min="-2" pref="777" max="-2" attributes="0"/>
+                      <EmptySpace max="32767" attributes="0"/>
+                  </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
@@ -135,7 +139,6 @@
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                               <Component id="jScrollPane1" min="-2" pref="453" max="-2" attributes="0"/>
-                              <EmptySpace pref="81" max="32767" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -172,11 +175,11 @@
                               </Group>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Component id="borrar_dueño" min="-2" pref="35" max="-2" attributes="0"/>
-                              <EmptySpace max="32767" attributes="0"/>
-                              <Component id="resultado_operacion_dueño" min="-2" pref="26" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="118" max="-2" attributes="0"/>
                           </Group>
                       </Group>
+                      <EmptySpace pref="49" max="32767" attributes="0"/>
+                      <Component id="resultado_operacion_dueño" min="-2" pref="26" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -273,6 +276,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Agregar"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="agregar_due&#xf1;oActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JLabel" name="borrar_id_d">
               <Properties>
@@ -285,6 +291,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Borrar"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="borrar_due&#xf1;oActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JLabel" name="buscar_id_d">
               <Properties>
@@ -305,6 +314,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Actualizar"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="actualizar_due&#xf1;oActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JLabel" name="titulo_due&#xf1;o">
               <Properties>

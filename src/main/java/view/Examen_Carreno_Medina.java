@@ -5,6 +5,7 @@
 package view;
 
 import Controller.VeterinariaController;
+import javax.swing.JOptionPane;
 import model.Atencion;
 import model.Dueno;
 import model.Gato;
@@ -142,10 +143,12 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
         resultado_operacion_dueño.setText("Resultado Operacion: ");
 
         agregar_dueño.setText("Agregar");
+        agregar_dueño.addActionListener(this::agregar_dueñoActionPerformed);
 
         borrar_id_d.setText("Borrar por ID: ");
 
         borrar_dueño.setText("Borrar");
+        borrar_dueño.addActionListener(this::borrar_dueñoActionPerformed);
 
         buscar_id_d.setText("Buscar por ID:");
 
@@ -153,6 +156,7 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
         buscar_dueño.addActionListener(this::buscar_dueñoActionPerformed);
 
         actualizar_dueño.setText("Actualizar");
+        actualizar_dueño.addActionListener(this::actualizar_dueñoActionPerformed);
 
         titulo_dueño.setText("Datos del Dueño");
 
@@ -170,12 +174,13 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                                     .addComponent(rut_dueño, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(nombre_dueño, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(Telefono_dueño, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, Short.MAX_VALUE)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(input_rut_dueño, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(input_nombre_dueño, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(input_telefono_dueño, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(input_correo_dueño, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(input_correo_dueño, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(77, 77, 77))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(correo_dueño, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -187,10 +192,8 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                                             .addComponent(borrar_id_d, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addGap(18, 18, 18)
-                                            .addComponent(input_borrar_id, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addComponent(resultado_operacion_dueño, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(0, 6, Short.MAX_VALUE)))
-                        .addGap(77, 77, 77))
+                                            .addComponent(input_borrar_id, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGap(12, 12, 12))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel1Layout.createSequentialGroup()
@@ -211,6 +214,10 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                         .addGap(52, 52, 52)
                         .addComponent(buscar_dueño, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(127, 127, 127))))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addComponent(resultado_operacion_dueño, javax.swing.GroupLayout.PREFERRED_SIZE, 777, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -224,8 +231,7 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(24, 24, 24)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 453, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(81, Short.MAX_VALUE))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 453, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -253,10 +259,10 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                             .addComponent(borrar_id_d)
                             .addComponent(input_borrar_id, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(borrar_dueño, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(resultado_operacion_dueño, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(118, 118, 118))))
+                        .addComponent(borrar_dueño, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 49, Short.MAX_VALUE)
+                .addComponent(resultado_operacion_dueño, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         jTabbedPane1.addTab("Dueños", jPanel1);
@@ -578,7 +584,134 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
 
     private void buscar_dueñoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscar_dueñoActionPerformed
         // TODO add your handling code here:
+        
+        String idTexto = input_buscar_id.getText().trim();
+
+        if (idTexto.isEmpty() || idTexto.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Ingresa un ID para buscar");
+            return;
+        }
+
+        try {
+            int id = Integer.parseInt(idTexto);
+            String msg = controller.buscarDuenoPorId(id);
+            
+            resultado_operacion_dueño.setText("Resultado Operacion: " + msg);
+            
+            input_buscar_id.setText("");
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "El ID a buscar debe ser un número válido");
+        }
     }//GEN-LAST:event_buscar_dueñoActionPerformed
+
+    private void agregar_dueñoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_agregar_dueñoActionPerformed
+        // TODO add your handling code here:
+        String rut = input_rut_dueño.getText().trim();
+        String nombre = input_nombre_dueño.getText().trim();
+        String telefono = input_telefono_dueño.getText().trim();
+        String correo = input_correo_dueño.getText().trim();
+        
+        if (rut.isEmpty() || rut.isBlank() || nombre.isEmpty() || nombre.isBlank() 
+            || telefono.isEmpty() || telefono.isBlank() || correo.isEmpty() || correo.isBlank()) {
+            
+            JOptionPane.showMessageDialog(this, "Todos los campos del dueño son obligatorios");
+            return;
+        }
+        
+        try {
+            Dueno d = new Dueno();
+            d.setRut(rut);
+            d.setNombre(nombre);
+            d.setTelefono(telefono);
+            d.setCorreo(correo);
+
+            String msg = controller.registrarDueno(d);
+            resultado_operacion_dueño.setText("Resultado Operacion: " + msg);
+
+            controller.listarDuenos(tabla_dueño);
+            controller.cargarComboDuenos(combo_dueño_mascota);
+
+            input_rut_dueño.setText("");
+            input_nombre_dueño.setText("");
+            input_telefono_dueño.setText("");
+            input_correo_dueño.setText("");
+            
+        } catch (Exception e) {
+            resultado_operacion_dueño.setText("Resultado Operacion: Error al registrar dueño");
+            System.err.println("Error al agregar dueño: " + e.getMessage());
+        }
+    }//GEN-LAST:event_agregar_dueñoActionPerformed
+
+    private void borrar_dueñoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_borrar_dueñoActionPerformed
+        // TODO add your handling code here:
+        
+        String idTexto = input_borrar_id.getText().trim();
+
+        if (idTexto.isEmpty() || idTexto.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Ingresa el ID a borrar");
+            return;
+        }
+
+        try {
+            int id = Integer.parseInt(idTexto);
+            String msg = controller.eliminarDuenoPorId(id);
+            
+            resultado_operacion_dueño.setText("Resultado Operacion: " + msg);
+
+            controller.listarDuenos(tabla_dueño);
+            controller.cargarComboDuenos(combo_dueño_mascota);
+            
+            input_borrar_id.setText("");
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "El ID a borrar debe ser un número válido");
+        }
+    }//GEN-LAST:event_borrar_dueñoActionPerformed
+
+    private void actualizar_dueñoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_actualizar_dueñoActionPerformed
+        // TODO add your handling code here:
+        
+        String idTexto = input_buscar_id.getText().trim();
+        String rut = input_rut_dueño.getText().trim();
+        String nombre = input_nombre_dueño.getText().trim();
+        String telefono = input_telefono_dueño.getText().trim();
+        String correo = input_correo_dueño.getText().trim();
+
+        if (idTexto.isEmpty() || idTexto.isBlank()
+                || rut.isEmpty() || rut.isBlank()
+                || nombre.isEmpty() || nombre.isBlank()
+                || telefono.isEmpty() || telefono.isBlank()
+                || correo.isEmpty() || correo.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Completa el ID (en Buscar por ID) y todos los campos del dueño");
+            return;
+        }
+
+        try {
+            int id = Integer.parseInt(idTexto);
+            Dueno d = new Dueno();
+            d.setIdDueno(id);
+            d.setRut(rut);
+            d.setNombre(nombre);
+            d.setTelefono(telefono);
+            d.setCorreo(correo);
+
+            String msg = controller.actualizarDueno(d);
+            resultado_operacion_dueño.setText("Resultado Operacion: " + msg);
+
+            controller.listarDuenos(tabla_dueño);
+            controller.cargarComboDuenos(combo_dueño_mascota);
+
+            input_buscar_id.setText("");
+            input_rut_dueño.setText("");
+            input_nombre_dueño.setText("");
+            input_telefono_dueño.setText("");
+            input_correo_dueño.setText("");
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "El ID debe ser un número válido");
+        } catch (Exception e) {
+            resultado_operacion_dueño.setText("Resultado Operacion: Error al actualizar dueño");
+            System.err.println("Error al actualizar dueño: " + e.getMessage());
+        }
+    }//GEN-LAST:event_actualizar_dueñoActionPerformed
 
     /**
      * @param args the command line arguments
