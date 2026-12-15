@@ -52,40 +52,46 @@
                   <Group type="102" alignment="0" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
-                              <EmptySpace min="0" pref="62" max="32767" attributes="0"/>
+                              <EmptySpace min="0" pref="77" max="32767" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" attributes="0">
                                       <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="rut_dueño" alignment="0" min="-2" pref="59" max="-2" attributes="0"/>
-                                          <Component id="nombre_dueño" min="-2" pref="59" max="-2" attributes="0"/>
-                                          <Component id="Telefono_dueño" alignment="0" min="-2" pref="59" max="-2" attributes="0"/>
-                                      </Group>
-                                      <EmptySpace pref="48" max="32767" attributes="0"/>
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="input_rut_dueño" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
-                                          <Component id="input_nombre_dueño" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
-                                          <Component id="input_telefono_dueño" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
-                                          <Component id="input_correo_dueño" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
-                                      </Group>
-                                      <EmptySpace min="-2" pref="77" max="-2" attributes="0"/>
-                                  </Group>
-                                  <Group type="102" attributes="0">
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="correo_dueño" min="-2" pref="59" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="0" attributes="0">
-                                              <Group type="102" alignment="1" attributes="0">
-                                                  <Component id="agregar_dueño" min="-2" pref="119" max="-2" attributes="0"/>
-                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                                  <Component id="actualizar_dueño" min="-2" pref="119" max="-2" attributes="0"/>
+                                          <Group type="102" attributes="0">
+                                              <Group type="103" groupAlignment="0" attributes="0">
+                                                  <Component id="rut_dueño" alignment="0" min="-2" pref="59" max="-2" attributes="0"/>
+                                                  <Component id="nombre_dueño" min="-2" pref="59" max="-2" attributes="0"/>
+                                                  <Component id="Telefono_dueño" alignment="0" min="-2" pref="59" max="-2" attributes="0"/>
                                               </Group>
-                                              <Group type="102" alignment="1" attributes="0">
-                                                  <Component id="borrar_id_d" min="-2" pref="83" max="-2" attributes="0"/>
-                                                  <EmptySpace type="separate" max="-2" attributes="0"/>
-                                                  <Component id="input_borrar_id" min="-2" pref="173" max="-2" attributes="0"/>
+                                              <EmptySpace max="32767" attributes="0"/>
+                                              <Group type="103" groupAlignment="0" attributes="0">
+                                                  <Component id="input_rut_dueño" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
+                                                  <Component id="input_nombre_dueño" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
+                                                  <Component id="input_telefono_dueño" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
+                                                  <Component id="input_correo_dueño" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
+                                                  <Component id="input_borrar_id" alignment="1" min="-2" pref="173" max="-2" attributes="0"/>
                                               </Group>
                                           </Group>
+                                          <Group type="102" alignment="1" attributes="0">
+                                              <Component id="actualizar_por_id" max="32767" attributes="0"/>
+                                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                              <Component id="input_actualizar_id_d" min="-2" pref="175" max="-2" attributes="0"/>
+                                          </Group>
                                       </Group>
-                                      <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
+                                      <EmptySpace min="77" pref="77" max="-2" attributes="0"/>
+                                  </Group>
+                                  <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
+                                      <Group type="102" alignment="1" attributes="0">
+                                          <Component id="agregar_dueño" min="-2" pref="119" max="-2" attributes="0"/>
+                                          <EmptySpace pref="231" max="32767" attributes="0"/>
+                                      </Group>
+                                      <Group type="102" alignment="1" attributes="0">
+                                          <Component id="borrar_id_d" min="-2" pref="83" max="-2" attributes="0"/>
+                                          <EmptySpace max="32767" attributes="0"/>
+                                      </Group>
+                                  </Group>
+                                  <Group type="102" attributes="0">
+                                      <Component id="correo_dueño" min="-2" pref="59" max="-2" attributes="0"/>
+                                      <EmptySpace pref="309" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
@@ -99,16 +105,17 @@
                                       <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
                                       <Component id="titulo_dueño" min="-2" pref="101" max="-2" attributes="0"/>
                                   </Group>
+                                  <Group type="102" alignment="0" attributes="0">
+                                      <EmptySpace min="-2" pref="82" max="-2" attributes="0"/>
+                                      <Component id="actualizar_dueño" min="-2" pref="119" max="-2" attributes="0"/>
+                                  </Group>
                               </Group>
                               <EmptySpace max="32767" attributes="0"/>
                           </Group>
                       </Group>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Group type="102" alignment="1" attributes="0">
-                              <Component id="jScrollPane1" min="-2" pref="556" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="91" max="-2" attributes="0"/>
-                          </Group>
-                          <Group type="102" alignment="1" attributes="0">
+                          <Group type="102" attributes="0">
+                              <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
                               <Component id="buscar_id_d" min="-2" pref="94" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="53" max="-2" attributes="0"/>
                               <Component id="input_buscar_id" min="-2" pref="173" max="-2" attributes="0"/>
@@ -116,10 +123,14 @@
                               <Component id="buscar_dueño" min="-2" pref="129" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="127" max="-2" attributes="0"/>
                           </Group>
+                          <Group type="102" alignment="1" attributes="0">
+                              <Component id="jScrollPane1" min="-2" pref="614" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
+                          </Group>
                       </Group>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="52" max="-2" attributes="0"/>
                       <Component id="resultado_operacion_dueño" min="-2" pref="777" max="-2" attributes="0"/>
                       <EmptySpace max="32767" attributes="0"/>
                   </Group>
@@ -164,22 +175,30 @@
                                   <Component id="correo_dueño" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="agregar_dueño" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                                  <Component id="actualizar_dueño" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
-                              </Group>
+                              <Component id="agregar_dueño" min="-2" pref="38" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="borrar_id_d" alignment="3" min="-2" max="-2" attributes="0"/>
                                   <Component id="input_borrar_id" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Component id="borrar_dueño" min="-2" pref="35" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="1" attributes="0">
+                                  <Group type="102" attributes="0">
+                                      <Component id="borrar_dueño" min="-2" pref="35" max="-2" attributes="0"/>
+                                      <EmptySpace min="-2" pref="71" max="-2" attributes="0"/>
+                                  </Group>
+                                  <Group type="103" groupAlignment="3" attributes="0">
+                                      <Component id="input_actualizar_id_d" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="actualizar_por_id" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  </Group>
+                              </Group>
+                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <Component id="actualizar_dueño" min="-2" pref="38" max="-2" attributes="0"/>
                           </Group>
                       </Group>
-                      <EmptySpace pref="49" max="32767" attributes="0"/>
-                      <Component id="resultado_operacion_dueño" min="-2" pref="26" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
+                      <Component id="resultado_operacion_dueño" min="-2" pref="26" max="-2" attributes="0"/>
+                      <EmptySpace pref="53" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -323,6 +342,13 @@
                 <Property name="text" type="java.lang.String" value="Datos del Due&#xf1;o"/>
               </Properties>
             </Component>
+            <Component class="javax.swing.JLabel" name="actualizar_por_id">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Actualizar por ID"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="input_actualizar_id_d">
+            </Component>
           </SubComponents>
         </Container>
         <Container class="javax.swing.JPanel" name="jPanel2">
@@ -338,60 +364,42 @@
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
+                      <EmptySpace min="-2" pref="55" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Group type="102" alignment="0" attributes="0">
-                              <EmptySpace min="-2" pref="55" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
-                                      <Group type="103" groupAlignment="1" attributes="0">
-                                          <Component id="borrar_mascota" min="-2" pref="101" max="-2" attributes="0"/>
-                                          <Component id="agregar_mascota" min="-2" pref="101" max="-2" attributes="0"/>
-                                      </Group>
-                                      <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
-                                      <Component id="actualizar_mascota" min="-2" pref="101" max="-2" attributes="0"/>
-                                  </Group>
-                                  <Group type="103" alignment="0" groupAlignment="1" attributes="0">
-                                      <Component id="input_borrar_id_m" min="-2" pref="172" max="-2" attributes="0"/>
-                                      <Group type="102" alignment="1" attributes="0">
-                                          <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="nombre_mascota" min="-2" pref="52" max="-2" attributes="0"/>
-                                              <Component id="tipo_mascota" min="-2" pref="52" max="-2" attributes="0"/>
-                                              <Component id="edad_mascota" alignment="0" min="-2" pref="52" max="-2" attributes="0"/>
-                                              <Component id="peso_mascota" min="-2" pref="86" max="-2" attributes="0"/>
-                                              <Component id="dueño_mascota" alignment="0" min="-2" pref="86" max="-2" attributes="0"/>
-                                              <Component id="raza_p_mascota" alignment="0" min="-2" pref="86" max="-2" attributes="0"/>
-                                              <Component id="tamaño_p_mascota" alignment="0" min="-2" max="-2" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace min="-2" pref="52" max="-2" attributes="0"/>
-                                          <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="input_nombre_mascota" min="-2" pref="172" max="-2" attributes="0"/>
-                                              <Component id="combo_tipo_mascota" min="-2" pref="172" max="-2" attributes="0"/>
-                                              <Component id="input_edad_mascota" alignment="0" min="-2" pref="172" max="-2" attributes="0"/>
-                                              <Component id="input_peso_mascota" alignment="0" min="-2" pref="172" max="-2" attributes="0"/>
-                                              <Component id="combo_dueño_mascota" alignment="0" min="-2" pref="172" max="-2" attributes="0"/>
-                                              <Component id="input_raza_p_mascota" alignment="0" min="-2" pref="172" max="-2" attributes="0"/>
-                                              <Component id="combo_tamaño_p_mascota" min="-2" pref="172" max="-2" attributes="0"/>
-                                          </Group>
-                                      </Group>
-                                      <Component id="bulean_interior_g" alignment="0" min="-2" pref="196" max="-2" attributes="0"/>
-                                  </Group>
-                              </Group>
-                          </Group>
-                          <Group type="102" alignment="0" attributes="0">
+                          <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" attributes="0">
-                                      <EmptySpace min="-2" pref="55" max="-2" attributes="0"/>
-                                      <Component id="borrar_id_m" min="-2" pref="90" max="-2" attributes="0"/>
+                                      <Group type="103" groupAlignment="0" attributes="0">
+                                          <Group type="102" alignment="0" attributes="0">
+                                              <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
+                                              <Component id="titulo_mascota" min="-2" max="-2" attributes="0"/>
+                                          </Group>
+                                          <Component id="tipo_mascota" alignment="0" min="-2" pref="52" max="-2" attributes="0"/>
+                                          <Component id="nombre_mascota" min="-2" pref="52" max="-2" attributes="0"/>
+                                          <Component id="edad_mascota" min="-2" pref="52" max="-2" attributes="0"/>
+                                          <Component id="peso_mascota" min="-2" pref="86" max="-2" attributes="0"/>
+                                          <Component id="dueño_mascota" min="-2" pref="86" max="-2" attributes="0"/>
+                                          <Component id="raza_p_mascota" min="-2" pref="86" max="-2" attributes="0"/>
+                                          <Component id="tamaño_p_mascota" min="-2" max="-2" attributes="0"/>
+                                          <Component id="bulean_interior_g" min="-2" pref="196" max="-2" attributes="0"/>
+                                          <Group type="102" alignment="0" attributes="0">
+                                              <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
+                                              <Group type="103" groupAlignment="1" attributes="0">
+                                                  <Component id="borrar_mascota" min="-2" pref="101" max="-2" attributes="0"/>
+                                                  <Component id="agregar_mascota" min="-2" pref="101" max="-2" attributes="0"/>
+                                                  <Component id="actualizar_mascota" alignment="1" min="-2" pref="101" max="-2" attributes="0"/>
+                                              </Group>
+                                          </Group>
+                                          <Component id="borrar_id_m" min="-2" pref="90" max="-2" attributes="0"/>
+                                      </Group>
+                                      <EmptySpace min="-2" pref="158" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" attributes="0">
-                                      <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
-                                      <Component id="titulo_mascota" min="-2" max="-2" attributes="0"/>
+                                      <Component id="actualizar_por_id_m" min="-2" pref="109" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
                                   </Group>
                               </Group>
-                              <EmptySpace min="-2" pref="314" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jScrollPane2" min="-2" pref="572" max="-2" attributes="0"/>
                                   <Group type="102" attributes="0">
                                       <Component id="buscar_id_m" min="-2" pref="109" max="-2" attributes="0"/>
                                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -399,21 +407,35 @@
                                       <EmptySpace min="-2" pref="65" max="-2" attributes="0"/>
                                       <Component id="buscar_mascota" min="-2" pref="91" max="-2" attributes="0"/>
                                   </Group>
+                                  <Component id="resultado_operacion_mascota" alignment="0" min="-2" pref="448" max="-2" attributes="0"/>
+                                  <Component id="jScrollPane2" alignment="0" min="-2" pref="649" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="resultado_operacion_mascota" min="-2" pref="448" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="138" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="1" attributes="0">
+                                  <Component id="input_borrar_id_m" min="-2" pref="172" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="input_nombre_mascota" min="-2" pref="172" max="-2" attributes="0"/>
+                                      <Component id="combo_tipo_mascota" min="-2" pref="172" max="-2" attributes="0"/>
+                                      <Component id="input_edad_mascota" alignment="0" min="-2" pref="172" max="-2" attributes="0"/>
+                                      <Component id="input_peso_mascota" alignment="0" min="-2" pref="172" max="-2" attributes="0"/>
+                                      <Component id="combo_dueño_mascota" alignment="0" min="-2" pref="172" max="-2" attributes="0"/>
+                                      <Component id="input_raza_p_mascota" alignment="0" min="-2" pref="172" max="-2" attributes="0"/>
+                                      <Component id="combo_tamaño_p_mascota" min="-2" pref="172" max="-2" attributes="0"/>
+                                  </Group>
+                                  <Component id="input_actualizar_por_id_m" alignment="1" min="-2" pref="172" max="-2" attributes="0"/>
+                              </Group>
                           </Group>
                       </Group>
-                      <EmptySpace pref="35" max="32767" attributes="0"/>
+                      <EmptySpace pref="34" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
-                      <Group type="103" groupAlignment="0" attributes="0">
+                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
@@ -425,32 +447,32 @@
                               <Component id="jScrollPane2" min="-2" pref="455" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
-                              <EmptySpace min="-2" pref="38" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
                               <Component id="titulo_mascota" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="combo_tipo_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
                                   <Component id="tipo_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="combo_tipo_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="input_nombre_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
                                   <Component id="nombre_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="input_nombre_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="input_edad_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
                                   <Component id="edad_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
-                              </Group>
-                              <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="input_peso_mascota" min="-2" max="-2" attributes="0"/>
-                                  <Component id="peso_mascota" min="-2" max="-2" attributes="0"/>
+                                  <Component id="input_edad_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="combo_dueño_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="peso_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="input_peso_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="dueño_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="combo_dueño_mascota" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
@@ -464,23 +486,29 @@
                               </Group>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="bulean_interior_g" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="agregar_mascota" alignment="0" min="-2" pref="41" max="-2" attributes="0"/>
-                                  <Component id="actualizar_mascota" alignment="0" min="-2" pref="41" max="-2" attributes="0"/>
-                              </Group>
-                              <EmptySpace min="-2" pref="16" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="agregar_mascota" min="-2" pref="41" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="borrar_id_m" alignment="3" min="-2" max="-2" attributes="0"/>
                                   <Component id="input_borrar_id_m" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
-                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
                               <Component id="borrar_mascota" min="-2" pref="41" max="-2" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0"/>
+                              <Group type="103" groupAlignment="3" attributes="0">
+                                  <Component id="actualizar_por_id_m" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="input_actualizar_por_id_m" alignment="3" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace min="-2" pref="9" max="-2" attributes="0"/>
                           </Group>
                       </Group>
-                      <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
-                      <Component id="resultado_operacion_mascota" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace pref="30" max="32767" attributes="0"/>
+                      <EmptySpace max="32767" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="resultado_operacion_mascota" alignment="1" min="-2" max="-2" attributes="0"/>
+                          <Component id="actualizar_mascota" alignment="1" min="-2" pref="41" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -701,6 +729,13 @@
                 <Property name="text" type="java.lang.String" value="Vive solo en interior? (gato)"/>
               </Properties>
             </Component>
+            <Component class="javax.swing.JLabel" name="actualizar_por_id_m">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Actualizar por ID"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="input_actualizar_por_id_m">
+            </Component>
           </SubComponents>
         </Container>
         <Container class="javax.swing.JPanel" name="jPanel3">
@@ -723,7 +758,7 @@
                       <EmptySpace min="-2" pref="316" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace max="32767" attributes="0"/>
+                      <EmptySpace pref="402" max="32767" attributes="0"/>
                       <Component id="total_atendido" min="-2" pref="462" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="228" max="-2" attributes="0"/>
                   </Group>
@@ -731,39 +766,43 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
                               <EmptySpace min="-2" pref="45" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                          <Component id="diagnostico_atencion" alignment="0" pref="103" max="32767" attributes="0"/>
-                                          <Component id="motivo_atencion" alignment="0" max="32767" attributes="0"/>
-                                      </Group>
-                                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="input_motivo_atencion" max="32767" attributes="0"/>
-                                          <Component id="input_diagnostico_atencion" max="32767" attributes="0"/>
-                                      </Group>
-                                  </Group>
-                                  <Component id="borrar_atencion" min="-2" pref="115" max="-2" attributes="0"/>
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                                              <Group type="102" alignment="0" attributes="0">
-                                                  <Component id="mascota_atenciones" min="-2" pref="66" max="-2" attributes="0"/>
-                                                  <EmptySpace max="-2" attributes="0"/>
-                                                  <Component id="jLabel22" min="-2" pref="43" max="-2" attributes="0"/>
-                                              </Group>
-                                              <Component id="costo_consulta" alignment="0" max="32767" attributes="0"/>
-                                              <Component id="agregar_atencion" alignment="0" max="32767" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                      <Group type="102" alignment="0" attributes="0">
+                                          <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                                              <Component id="diagnostico_atencion" alignment="0" pref="103" max="32767" attributes="0"/>
+                                              <Component id="motivo_atencion" alignment="0" max="32767" attributes="0"/>
                                           </Group>
-                                          <Component id="borrar_id_a" alignment="0" min="-2" pref="83" max="-2" attributes="0"/>
+                                          <EmptySpace type="separate" max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Component id="input_motivo_atencion" max="32767" attributes="0"/>
+                                              <Component id="input_diagnostico_atencion" max="32767" attributes="0"/>
+                                          </Group>
                                       </Group>
-                                      <EmptySpace max="-2" attributes="0"/>
-                                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                          <Component id="combo_mascota_atenciones" pref="174" max="32767" attributes="0"/>
-                                          <Component id="actualizar_atencion" alignment="0" min="-2" pref="115" max="-2" attributes="0"/>
-                                          <Component id="input_borrar_id_a" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="borrar_atencion" min="-2" pref="115" max="-2" attributes="0"/>
+                                      <Group type="102" alignment="0" attributes="0">
+                                          <Group type="103" groupAlignment="0" attributes="0">
+                                              <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
+                                                  <Group type="102" alignment="0" attributes="0">
+                                                      <Component id="mascota_atenciones" min="-2" pref="66" max="-2" attributes="0"/>
+                                                      <EmptySpace max="-2" attributes="0"/>
+                                                      <Component id="jLabel22" min="-2" pref="43" max="-2" attributes="0"/>
+                                                  </Group>
+                                                  <Component id="costo_consulta" alignment="0" max="32767" attributes="0"/>
+                                                  <Component id="agregar_atencion" alignment="0" max="32767" attributes="0"/>
+                                              </Group>
+                                              <Component id="borrar_id_a" alignment="0" min="-2" pref="83" max="-2" attributes="0"/>
+                                              <Component id="actualizar_por_id_a" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
+                                          </Group>
+                                          <EmptySpace max="-2" attributes="0"/>
+                                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                              <Component id="combo_mascota_atenciones" pref="174" max="32767" attributes="0"/>
+                                              <Component id="input_borrar_id_a" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="input_actualizar_por_id_a" max="32767" attributes="0"/>
+                                          </Group>
                                       </Group>
                                   </Group>
+                                  <Component id="actualizar_atencion" min="-2" pref="115" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="jScrollPane3" min="-2" pref="693" max="-2" attributes="0"/>
@@ -773,7 +812,7 @@
                               <Component id="resultado_operacion_a" min="-2" pref="546" max="-2" attributes="0"/>
                           </Group>
                       </Group>
-                      <EmptySpace pref="15" max="32767" attributes="0"/>
+                      <EmptySpace max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -814,20 +853,26 @@
                                   <Component id="input_diagnostico_atencion" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="agregar_atencion" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
-                                  <Component id="actualizar_atencion" alignment="3" min="-2" pref="37" max="-2" attributes="0"/>
-                              </Group>
+                              <Component id="agregar_atencion" min="-2" pref="37" max="-2" attributes="0"/>
                               <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="borrar_id_a" alignment="3" min="-2" max="-2" attributes="0"/>
                                   <Component id="input_borrar_id_a" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="borrar_atencion" min="-2" pref="38" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="1" attributes="0">
+                                  <Group type="102" attributes="0">
+                                      <Component id="borrar_atencion" min="-2" pref="38" max="-2" attributes="0"/>
+                                      <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
+                                      <Component id="actualizar_por_id_a" min="-2" max="-2" attributes="0"/>
+                                  </Group>
+                                  <Component id="input_actualizar_por_id_a" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Component id="actualizar_atencion" min="-2" pref="37" max="-2" attributes="0"/>
                           </Group>
                       </Group>
-                      <EmptySpace pref="20" max="32767" attributes="0"/>
+                      <EmptySpace pref="24" max="32767" attributes="0"/>
                       <Component id="total_atendido" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
                       <Component id="resultado_operacion_a" min="-2" max="-2" attributes="0"/>
@@ -988,6 +1033,13 @@
             <Component class="javax.swing.JTextField" name="input_diagnostico_atencion">
             </Component>
             <Component class="javax.swing.JTextField" name="input_borrar_id_a">
+            </Component>
+            <Component class="javax.swing.JLabel" name="actualizar_por_id_a">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Actualizar por ID"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="input_actualizar_por_id_a">
             </Component>
           </SubComponents>
         </Container>
