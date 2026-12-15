@@ -21,5 +21,6 @@ public interface DuenoDAO {
     String borraPorIdDueno(int idBuscado);
     void listarDuenos(JTable tabla);
     void cargarComboDuenos(JComboBox<String> combo);
+    int obtenerIdDuenoPorNombre(String nombre);
     
 }

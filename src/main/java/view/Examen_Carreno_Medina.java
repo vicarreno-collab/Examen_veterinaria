@@ -295,7 +295,7 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null}
             },
             new String [] {
-                "ID", "Tipo", "Nombre", "Edad", "Peso", "Dueño", "Detalle"
+                "ID", "Nombre", "Tipo", "Raza", "Edad", "Peso", "Detalle"
             }
         ));
         jScrollPane2.setViewportView(tabla_mascota);
@@ -305,14 +305,18 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
         raza_p_mascota.setText("Raza (perro):");
 
         buscar_mascota.setText("Buscar");
+        buscar_mascota.addActionListener(this::buscar_mascotaActionPerformed);
 
         agregar_mascota.setText("Agregar");
+        agregar_mascota.addActionListener(this::agregar_mascotaActionPerformed);
 
         actualizar_mascota.setText("Actualizar");
+        actualizar_mascota.addActionListener(this::actualizar_mascotaActionPerformed);
 
         borrar_id_m.setText("Borrar por ID: ");
 
         borrar_mascota.setText("Borrar");
+        borrar_mascota.addActionListener(this::borrar_mascotaActionPerformed);
 
         resultado_operacion_mascota.setText("Resultado Operacion: ");
 
@@ -327,7 +331,6 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(55, 55, 55)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(resultado_operacion_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addGap(21, 21, 21)
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -372,7 +375,10 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(input_buscar_id_m, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(65, 65, 65)
-                                .addComponent(buscar_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                .addComponent(buscar_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(resultado_operacion_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 448, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(35, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -430,9 +436,9 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                             .addComponent(input_borrar_id_m, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addComponent(borrar_mascota, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18)
+                .addGap(21, 21, 21)
                 .addComponent(resultado_operacion_mascota)
-                .addContainerGap(33, Short.MAX_VALUE))
+                .addContainerGap(30, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Mascotas", jPanel2);
@@ -712,6 +718,207 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
             System.err.println("Error al actualizar dueño: " + e.getMessage());
         }
     }//GEN-LAST:event_actualizar_dueñoActionPerformed
+
+    private void buscar_mascotaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscar_mascotaActionPerformed
+        // TODO add your handling code here:
+        
+        String idTexto = input_buscar_id_m.getText().trim();
+
+        if (idTexto.isEmpty() || idTexto.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Ingresa un ID para buscar");
+            return;
+        }
+
+        try {
+            int id = Integer.parseInt(idTexto);
+            String msg = controller.buscarMascotaTextoPorId(id);
+
+            resultado_operacion_mascota.setText("Resultado Operacion: " + msg);
+            
+            input_buscar_id_m.setText("");
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "El ID a buscar debe ser un número válido");
+        }   
+    }//GEN-LAST:event_buscar_mascotaActionPerformed
+
+    private void borrar_mascotaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_borrar_mascotaActionPerformed
+        // TODO add your handling code here:
+        String idTexto = input_borrar_id_m.getText().trim();
+
+        if (idTexto.isEmpty() || idTexto.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Ingresa el ID a borrar");
+            return;
+        }
+
+        try {
+            int id = Integer.parseInt(idTexto);
+            String msg = controller.eliminarMascotaPorId(id);
+
+            resultado_operacion_mascota.setText("Resultado Operacion: " + msg);
+
+            controller.listarMascotas(tabla_mascota);
+            
+            controller.cargarComboMascotas(combo_mascota_atenciones);
+            
+            input_borrar_id_m.setText("");
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "El ID a borrar debe ser un número válido");
+        }
+    
+    }//GEN-LAST:event_borrar_mascotaActionPerformed
+
+    private void agregar_mascotaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_agregar_mascotaActionPerformed
+        // TODO add your handling code here:
+        String nombre = input_nombre_mascota.getText().trim();
+        Object tipoMasc = combo_tipo_mascota.getSelectedItem();
+        String edadTexto = input_edad_mascota.getText().trim();
+        String pesoTexto = input_peso_mascota.getText().trim();
+        Object duenoMasc = combo_dueño_mascota.getSelectedItem();
+
+        if (nombre.isEmpty() || nombre.isBlank() || tipoMasc == null || edadTexto.isEmpty() || edadTexto.isBlank()
+            || pesoTexto.isEmpty() || pesoTexto.isBlank() || duenoMasc == null) {
+            JOptionPane.showMessageDialog(this, "Completa todos los campos obligatorios de la mascota");
+            return;
+        }
+
+        try {
+            String especie = tipoMasc.toString().trim();
+            int edad = Integer.parseInt(edadTexto);
+            double peso = Double.parseDouble(pesoTexto);
+            String nombreDueno = duenoMasc.toString().trim();
+            int idDueno = controller.obtenerIdDuenoPorNombre(nombreDueno);
+
+            if (idDueno <= 0) {
+                JOptionPane.showMessageDialog(this, "No se encontró el ID del dueño seleccionado");
+                return;
+            }
+
+            Mascota m;
+            if ("Perro".equals(especie)) {
+                String raza = input_raza_p_mascota.getText().trim();
+                Object tamanoMasc = combo_tamaño_p_mascota.getSelectedItem();
+
+                if (raza.isEmpty() || raza.isBlank() || tamanoMasc == null) {
+                    JOptionPane.showMessageDialog(this, "Para perro debes indicar la raza");
+                    return;
+                }
+
+                Perro p = new Perro();
+                p.setNombre(nombre);
+                p.setEspecie("Perro");
+                p.setEdad(edad);
+                p.setPeso(peso);
+                p.setIdDueno(idDueno);
+                p.setRaza(raza);
+                p.setTamano(tamanoMasc.toString().trim());
+                m = p;
+            } else {
+                boolean interior = bulean_interior_g.isSelected();
+
+                Gato g = new Gato();
+                g.setNombre(nombre);
+                g.setEspecie("Gato");
+                g.setEdad(edad);
+                g.setPeso(peso);
+                g.setIdDueno(idDueno);
+                g.setInterior(interior);
+                m = g;
+            }
+
+            String msg = controller.registrarMascota(m);
+            resultado_operacion_mascota.setText("Resultado Operacion: " + msg);
+
+            controller.listarMascotas(tabla_mascota);
+            controller.cargarComboMascotas(combo_mascota_atenciones);
+
+            input_nombre_mascota.setText("");
+            input_edad_mascota.setText("");
+            input_peso_mascota.setText("");
+            input_raza_p_mascota.setText("");
+            bulean_interior_g.setSelected(false);
+        } catch (NumberFormatException | NullPointerException e) {
+            JOptionPane.showMessageDialog(this, "ERROR: Revisa los datos ingresados");
+        }
+    }//GEN-LAST:event_agregar_mascotaActionPerformed
+
+    private void actualizar_mascotaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_actualizar_mascotaActionPerformed
+        // TODO add your handling code here:
+        String idTexto = input_buscar_id_m.getText().trim();
+        String nombre = input_nombre_mascota.getText().trim();
+        Object tipoMasc = combo_tipo_mascota.getSelectedItem();
+        String edadTexto = input_edad_mascota.getText().trim();
+        String pesoTexto = input_peso_mascota.getText().trim();
+        Object duenoMasc = combo_dueño_mascota.getSelectedItem();
+
+        if (idTexto.isEmpty() || idTexto.isBlank() || nombre.isEmpty() || nombre.isBlank() || tipoMasc == null
+            || edadTexto.isEmpty() || edadTexto.isBlank() || pesoTexto.isEmpty() || pesoTexto.isBlank() || duenoMasc == null) {
+            JOptionPane.showMessageDialog(this, "Completa el ID y todos los campos obligatorios de la mascota");
+            return;
+        }
+
+        try {
+            String especie = tipoMasc.toString().trim();
+            int id = Integer.parseInt(idTexto);
+            int edad = Integer.parseInt(edadTexto);
+            double peso = Double.parseDouble(pesoTexto);
+            String nombreDueno = duenoMasc.toString().trim();
+            int idDueno = controller.obtenerIdDuenoPorNombre(nombreDueno);
+
+            if (idDueno <= 0) {
+                JOptionPane.showMessageDialog(this, "No se encontró el ID del dueño seleccionado");
+                return;
+            }
+
+            Mascota m;
+            if ("Perro".equals(especie)) {
+                String raza = input_raza_p_mascota.getText().trim();
+                Object tamanoMasc = combo_tamaño_p_mascota.getSelectedItem();
+
+                if (raza.isEmpty() || raza.isBlank() || tamanoMasc == null) {
+                    JOptionPane.showMessageDialog(this, "Para perro debes indicar la raza");
+                    return;
+                }
+
+                Perro p = new Perro();
+                p.setIdMascota(id);
+                p.setNombre(nombre);
+                p.setEspecie("Perro");
+                p.setEdad(edad);
+                p.setPeso(peso);
+                p.setIdDueno(idDueno);
+                p.setRaza(raza);
+                p.setTamano(tamanoMasc.toString().trim());
+                m = p;
+            } else {
+                boolean interior = bulean_interior_g.isSelected();
+
+                Gato g = new Gato();
+                g.setIdMascota(id);
+                g.setNombre(nombre);
+                g.setEspecie("Gato");
+                g.setEdad(edad);
+                g.setPeso(peso);
+                g.setIdDueno(idDueno);
+                g.setInterior(interior);
+                m = g;
+            }
+
+            String msg = controller.actualizarMascota(m);
+            resultado_operacion_mascota.setText("Resultado Operacion: " + msg);
+
+            controller.listarMascotas(tabla_mascota);
+            controller.cargarComboMascotas(combo_mascota_atenciones);
+
+            input_buscar_id_m.setText("");
+            input_nombre_mascota.setText("");
+            input_edad_mascota.setText("");
+            input_peso_mascota.setText("");
+            input_raza_p_mascota.setText("");
+            bulean_interior_g.setSelected(false);
+        } catch (NumberFormatException | NullPointerException e) {
+            JOptionPane.showMessageDialog(this, "ERROR: Revisa los datos ingresados");
+        }
+    }//GEN-LAST:event_actualizar_mascotaActionPerformed
 
     /**
      * @param args the command line arguments

@@ -185,6 +185,28 @@ public class DuenoDAOMySQL implements DuenoDAO {
     }
     
     @Override
+    public int obtenerIdDuenoPorNombre(String nombre) {
+        String sql = "SELECT id_duenos FROM duenos WHERE nombre = ?";
+
+        try (Connection con = conectar();
+             PreparedStatement pstmt = con.prepareStatement(sql)) {
+
+            pstmt.setString(1, nombre);
+
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("id_duenos");
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Error en obtenerIdDuenoPorNombre: " + e.getMessage());
+        }
+
+        return 0;
+    }
+    
+    @Override
     public void cargarComboDuenos(JComboBox<String> combo) {
         combo.removeAllItems(); 
         String sql = "SELECT id_duenos, nombre FROM duenos";
@@ -194,9 +216,8 @@ public class DuenoDAOMySQL implements DuenoDAO {
              ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
-                int id = rs.getInt("id_duenos");
                 String nombre = rs.getString("nombre");
-                combo.addItem(id + " - " + nombre);
+                combo.addItem(nombre);
             }
 
         } catch (SQLException e) {
