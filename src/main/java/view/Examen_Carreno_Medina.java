@@ -4,6 +4,12 @@
  */
 package view;
 
+import Controller.VeterinariaController;
+import model.Atencion;
+import model.Dueno;
+import model.Gato;
+import model.Mascota;
+import model.Perro;
 /**
  *
  * @author vicen
@@ -11,12 +17,23 @@ package view;
 public class Examen_Carreno_Medina extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Examen_Carreno_Medina.class.getName());
-
+    private final VeterinariaController controller = new VeterinariaController();
     /**
      * Creates new form Examen_Carreño_Medina
      */
     public Examen_Carreno_Medina() {
         initComponents();
+        
+        combo_tipo_mascota.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"Perro", "Gato"}));
+        
+        combo_tamaño_p_mascota.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"Pequeño", "Mediano", "Grande"}));
+        
+        controller.listarDuenos(tabla_dueño);
+        controller.listarMascotas(tabla_mascota);
+        controller.listarAtenciones(tabla_atenciones);
+
+        controller.cargarComboDuenos(combo_dueño_mascota);
+        controller.cargarComboMascotas(combo_mascota_atenciones);
     }
 
     /**
