@@ -23,6 +23,17 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
      */
     public Examen_Carreno_Medina() {
         initComponents();
+        
+        combo_tipo_mascota.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"Perro", "Gato"}));
+        
+        combo_tamaño_p_mascota.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{"Pequeño", "Mediano", "Grande"}));
+        
+        controller.listarDuenos(tabla_dueño);
+        controller.listarMascotas(tabla_mascota);
+        controller.listarAtenciones(tabla_atenciones);
+
+        controller.cargarComboDuenos(combo_dueño_mascota);
+        controller.cargarComboMascotas(combo_mascota_atenciones);
     }
 
     /**
