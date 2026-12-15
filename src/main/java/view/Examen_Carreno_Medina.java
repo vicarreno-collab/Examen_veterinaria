@@ -11,6 +11,7 @@ import model.Dueno;
 import model.Gato;
 import model.Mascota;
 import model.Perro;
+import repository.MascotaRepository;
 /**
  *
  * @author vicen
@@ -449,13 +450,13 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
 
         tabla_atenciones.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "ID", "Fecha", "Motivo", "Diagnostico", "Valor"
+                "ID Atenciones", "Motivo", "Diagnostico", "Valor", "ID Mascota", "Fecha"
             }
         ));
         jScrollPane3.setViewportView(tabla_atenciones);
@@ -473,12 +474,15 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
         total_atendido.setText("Total Atendido: $");
 
         agregar_atencion.setText("Agregar");
+        agregar_atencion.addActionListener(this::agregar_atencionActionPerformed);
 
         actualizar_atencion.setText("Actualizar");
+        actualizar_atencion.addActionListener(this::actualizar_atencionActionPerformed);
 
         borrar_id_a.setText("Borrar por ID: ");
 
         borrar_atencion.setText("Borrar");
+        borrar_atencion.addActionListener(this::borrar_atencionActionPerformed);
 
         combo_mascota_atenciones.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
@@ -493,38 +497,44 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                 .addComponent(titulo_tabla, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(316, 316, 316))
             .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(45, 45, 45)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(diagnostico_atencion, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 103, Short.MAX_VALUE)
-                            .addComponent(motivo_atencion, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(input_motivo_atencion)
-                            .addComponent(input_diagnostico_atencion)))
-                    .addComponent(resultado_operacion_a, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(borrar_atencion, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
-                                    .addComponent(mascota_atenciones, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addComponent(costo_consulta, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(agregar_atencion, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addComponent(borrar_id_a, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(combo_mascota_atenciones, 0, 174, Short.MAX_VALUE)
-                            .addComponent(actualizar_atencion, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(input_borrar_id_a))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(total_atendido, javax.swing.GroupLayout.PREFERRED_SIZE, 462, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(228, 228, 228))
+            .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 588, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(total_atendido, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(102, 102, 102))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGap(45, 45, 45)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addComponent(diagnostico_atencion, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 103, Short.MAX_VALUE)
+                                    .addComponent(motivo_atencion, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGap(18, 18, 18)
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(input_motivo_atencion)
+                                    .addComponent(input_diagnostico_atencion)))
+                            .addComponent(borrar_atencion, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
+                                            .addComponent(mascota_atenciones, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                            .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(costo_consulta, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(agregar_atencion, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addComponent(borrar_id_a, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(combo_mascota_atenciones, 0, 174, Short.MAX_VALUE)
+                                    .addComponent(actualizar_atencion, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(input_borrar_id_a))))
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 693, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(resultado_operacion_a, javax.swing.GroupLayout.PREFERRED_SIZE, 546, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(15, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -566,10 +576,10 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(borrar_atencion, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(resultado_operacion_a)
-                    .addComponent(total_atendido))
-                .addGap(85, 85, 85))
+                .addComponent(total_atendido)
+                .addGap(26, 26, 26)
+                .addComponent(resultado_operacion_a)
+                .addGap(43, 43, 43))
         );
 
         jTabbedPane1.addTab("Atenciones", jPanel3);
@@ -919,6 +929,114 @@ public class Examen_Carreno_Medina extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "ERROR: Revisa los datos ingresados");
         }
     }//GEN-LAST:event_actualizar_mascotaActionPerformed
+
+    private void agregar_atencionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_agregar_atencionActionPerformed
+        // TODO add your handling code here:
+        Object mascotaItem = combo_mascota_atenciones.getSelectedItem();
+        String motivo = input_motivo_atencion.getText().trim();
+        String diagnostico = input_diagnostico_atencion.getText().trim();
+
+        if (mascotaItem == null || motivo.isEmpty() || motivo.isBlank() || diagnostico.isEmpty() || diagnostico.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Selecciona una mascota y completa motivo y diagnóstico");
+            return;
+        }
+
+        try {
+            String nombreMascota = mascotaItem.toString();
+            int idMascota = controller.obtenerIdMascotaPorNombre(nombreMascota);
+
+            Mascota mascota = controller.buscarMascotaPorId(idMascota);
+            int valor = 0;
+            if (mascota != null) {
+                valor = mascota.calcularCostoConsulta();
+            }
+
+            Atencion a = new Atencion();
+            a.setIdMascota(idMascota);
+            a.setMotivo(motivo);
+            a.setDiagnostico(diagnostico);
+            a.setValor(valor);
+
+            String msg = controller.registrarAtencion(a);
+            resultado_operacion_a.setText("Resultado Operacion: " + msg);
+
+            controller.listarAtenciones(tabla_atenciones);
+            total_atendido.setText("Total Atendido: $" + controller.calcularTotalAtendido());
+
+            input_motivo_atencion.setText("");
+            input_diagnostico_atencion.setText("");
+        } catch (NumberFormatException | NullPointerException e) {
+            JOptionPane.showMessageDialog(this, "ERROR: Revisa los datos de la atención");
+        }
+    }//GEN-LAST:event_agregar_atencionActionPerformed
+
+    private void actualizar_atencionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_actualizar_atencionActionPerformed
+        // TODO add your handling code here:
+        String idTexto = input_borrar_id_a.getText().trim();
+        Object mascotaItem = combo_mascota_atenciones.getSelectedItem();
+        String motivo = input_motivo_atencion.getText().trim();
+        String diagnostico = input_diagnostico_atencion.getText().trim();
+
+        if (idTexto.isEmpty() || idTexto.isBlank() || mascotaItem == null || motivo.isEmpty() || motivo.isBlank() || diagnostico.isEmpty() || diagnostico.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Ingresa el ID, selecciona una mascota y completa motivo y diagnóstico");
+            return;
+        }
+
+        try {
+            int idAtencion = Integer.parseInt(idTexto);
+
+            String nombreMascota = mascotaItem.toString();
+            int idMascota = controller.obtenerIdMascotaPorNombre(nombreMascota);
+
+            Mascota mascota = controller.buscarMascotaPorId(idMascota);
+            int valor = 0;
+            if (mascota != null) {
+                valor = mascota.calcularCostoConsulta();
+            }
+
+            Atencion a = new Atencion();
+            a.setIdAtenciones(idAtencion);
+            a.setIdMascota(idMascota);
+            a.setMotivo(motivo);
+            a.setDiagnostico(diagnostico);
+            a.setValor(valor);
+
+            String msg = controller.actualizarAtencion(a);
+            resultado_operacion_a.setText("Resultado Operacion: " + msg);
+
+            controller.listarAtenciones(tabla_atenciones);
+            total_atendido.setText("Total Atendido: $" + controller.calcularTotalAtendido());
+
+            input_borrar_id_a.setText("");
+            input_motivo_atencion.setText("");
+            input_diagnostico_atencion.setText("");
+        } catch (NumberFormatException | NullPointerException e) {
+            JOptionPane.showMessageDialog(this, "ERROR: Revisa el ID y los datos de la atención");
+        }  
+    }//GEN-LAST:event_actualizar_atencionActionPerformed
+
+    private void borrar_atencionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_borrar_atencionActionPerformed
+        // TODO add your handling code here:
+        String idTexto = input_borrar_id_a.getText().trim();
+
+        if (idTexto.isEmpty() || idTexto.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Ingresa el ID de la atención a borrar");
+            return;
+        }
+
+        try {
+            int idAtencion = Integer.parseInt(idTexto);
+            String msg = controller.eliminarAtencionPorId(idAtencion);
+            resultado_operacion_a.setText("Resultado Operacion: " + msg);
+
+            controller.listarAtenciones(tabla_atenciones);
+            total_atendido.setText("Total Atendido: $" + controller.calcularTotalAtendido());
+
+            input_borrar_id_a.setText("");
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "ERROR: El ID debe ser numérico");
+        }
+    }//GEN-LAST:event_borrar_atencionActionPerformed
 
     /**
      * @param args the command line arguments

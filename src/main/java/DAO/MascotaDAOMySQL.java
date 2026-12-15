@@ -269,21 +269,39 @@ public class MascotaDAOMySQL implements MascotaDAO {
     @Override
     public void cargarComboMascotas(JComboBox<String> combo) {
         combo.removeAllItems();
-        String sql = "SELECT id_mascota, nombre, especie FROM mascotas";
+        String sql = "SELECT nombre FROM mascotas";
 
         try (Connection con = conectar();
              PreparedStatement pstmt = con.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
 
             while (rs.next()) {
-                int id = rs.getInt("id_mascota");
-                String nombre = rs.getString("nombre");
-                String especie = rs.getString("especie");
-                combo.addItem(id + " - " + nombre + " (" + especie + ")");
+                combo.addItem(rs.getString("nombre"));
             }
 
         } catch (SQLException e) {
             System.err.println("Error al cargar combo mascotas: " + e.getMessage());
         }
+    }
+    
+    @Override
+    public int obtenerIdMascotaPorNombre(String nombre) {
+        String sql = "SELECT id_mascota FROM mascotas WHERE nombre = ?";
+
+        try (Connection con = conectar();
+             PreparedStatement pstmt = con.prepareStatement(sql)) {
+
+            pstmt.setString(1, nombre);
+
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("id_mascota");
+                }
+            }
+
+        } catch (SQLException e) {
+            System.err.println("Error en obtenerIdMascotaPorNombre: " + e.getMessage());
+        }
+        return 0;
     }
 }

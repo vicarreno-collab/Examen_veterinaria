@@ -22,5 +22,5 @@ public interface MascotaDAO {
     String borraPorIdMascota(int idBuscado);
     void listarMascotas(JTable tabla);
     void cargarComboMascotas(JComboBox<String> combo);
-    
+    int obtenerIdMascotaPorNombre(String nombre);
 }

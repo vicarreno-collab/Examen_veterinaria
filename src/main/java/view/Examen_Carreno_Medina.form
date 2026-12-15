@@ -723,48 +723,57 @@
                       <EmptySpace min="-2" pref="316" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="45" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Group type="102" alignment="0" attributes="0">
-                              <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                  <Component id="diagnostico_atencion" alignment="0" pref="103" max="32767" attributes="0"/>
-                                  <Component id="motivo_atencion" alignment="0" max="32767" attributes="0"/>
+                      <EmptySpace max="32767" attributes="0"/>
+                      <Component id="total_atendido" min="-2" pref="462" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="228" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" attributes="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <EmptySpace min="-2" pref="45" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Group type="102" alignment="0" attributes="0">
+                                      <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                                          <Component id="diagnostico_atencion" alignment="0" pref="103" max="32767" attributes="0"/>
+                                          <Component id="motivo_atencion" alignment="0" max="32767" attributes="0"/>
+                                      </Group>
+                                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                                      <Group type="103" groupAlignment="0" attributes="0">
+                                          <Component id="input_motivo_atencion" max="32767" attributes="0"/>
+                                          <Component id="input_diagnostico_atencion" max="32767" attributes="0"/>
+                                      </Group>
+                                  </Group>
+                                  <Component id="borrar_atencion" min="-2" pref="115" max="-2" attributes="0"/>
+                                  <Group type="102" alignment="0" attributes="0">
+                                      <Group type="103" groupAlignment="0" attributes="0">
+                                          <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
+                                              <Group type="102" alignment="0" attributes="0">
+                                                  <Component id="mascota_atenciones" min="-2" pref="66" max="-2" attributes="0"/>
+                                                  <EmptySpace max="-2" attributes="0"/>
+                                                  <Component id="jLabel22" min="-2" pref="43" max="-2" attributes="0"/>
+                                              </Group>
+                                              <Component id="costo_consulta" alignment="0" max="32767" attributes="0"/>
+                                              <Component id="agregar_atencion" alignment="0" max="32767" attributes="0"/>
+                                          </Group>
+                                          <Component id="borrar_id_a" alignment="0" min="-2" pref="83" max="-2" attributes="0"/>
+                                      </Group>
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                          <Component id="combo_mascota_atenciones" pref="174" max="32767" attributes="0"/>
+                                          <Component id="actualizar_atencion" alignment="0" min="-2" pref="115" max="-2" attributes="0"/>
+                                          <Component id="input_borrar_id_a" alignment="0" max="32767" attributes="0"/>
+                                      </Group>
+                                  </Group>
                               </Group>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="input_motivo_atencion" max="32767" attributes="0"/>
-                                  <Component id="input_diagnostico_atencion" max="32767" attributes="0"/>
-                              </Group>
+                              <Component id="jScrollPane3" min="-2" pref="693" max="-2" attributes="0"/>
                           </Group>
-                          <Component id="resultado_operacion_a" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                          <Component id="borrar_atencion" min="-2" pref="115" max="-2" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                                      <Group type="102" alignment="0" attributes="0">
-                                          <Component id="mascota_atenciones" min="-2" pref="66" max="-2" attributes="0"/>
-                                          <EmptySpace max="-2" attributes="0"/>
-                                          <Component id="jLabel22" min="-2" pref="43" max="-2" attributes="0"/>
-                                      </Group>
-                                      <Component id="costo_consulta" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="agregar_atencion" alignment="0" max="32767" attributes="0"/>
-                                  </Group>
-                                  <Component id="borrar_id_a" alignment="0" min="-2" pref="83" max="-2" attributes="0"/>
-                              </Group>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                  <Component id="combo_mascota_atenciones" pref="174" max="32767" attributes="0"/>
-                                  <Component id="actualizar_atencion" alignment="0" min="-2" pref="115" max="-2" attributes="0"/>
-                                  <Component id="input_borrar_id_a" alignment="0" max="32767" attributes="0"/>
-                              </Group>
+                              <Component id="resultado_operacion_a" min="-2" pref="546" max="-2" attributes="0"/>
                           </Group>
                       </Group>
-                      <EmptySpace pref="36" max="32767" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jScrollPane3" min="-2" pref="588" max="-2" attributes="0"/>
-                          <Component id="total_atendido" min="-2" pref="104" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace min="-2" pref="102" max="-2" attributes="0"/>
+                      <EmptySpace pref="15" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -819,11 +828,10 @@
                           </Group>
                       </Group>
                       <EmptySpace pref="20" max="32767" attributes="0"/>
-                      <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="resultado_operacion_a" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="total_atendido" alignment="3" min="-2" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace min="-2" pref="85" max="-2" attributes="0"/>
+                      <Component id="total_atendido" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
+                      <Component id="resultado_operacion_a" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="43" max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -849,16 +857,22 @@
                 <Component class="javax.swing.JTable" name="tabla_atenciones">
                   <Properties>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                      <Table columnCount="5" rowCount="4">
-                        <Column editable="true" title="ID" type="java.lang.Object"/>
-                        <Column editable="true" title="Fecha" type="java.lang.Object"/>
+                      <Table columnCount="6" rowCount="4">
+                        <Column editable="true" title="ID Atenciones" type="java.lang.Object"/>
                         <Column editable="true" title="Motivo" type="java.lang.Object"/>
                         <Column editable="true" title="Diagnostico" type="java.lang.Object"/>
                         <Column editable="true" title="Valor" type="java.lang.Object"/>
+                        <Column editable="true" title="ID Mascota" type="java.lang.Object"/>
+                        <Column editable="true" title="Fecha" type="java.lang.Object"/>
                       </Table>
                     </Property>
                     <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                       <TableColumnModel selectionModel="0">
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
                         <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
                           <Title/>
                           <Editor/>
@@ -929,11 +943,17 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Agregar"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="agregar_atencionActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="actualizar_atencion">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Actualizar"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="actualizar_atencionActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JLabel" name="borrar_id_a">
               <Properties>
@@ -944,6 +964,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Borrar"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="borrar_atencionActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JComboBox" name="combo_mascota_atenciones">
               <Properties>
