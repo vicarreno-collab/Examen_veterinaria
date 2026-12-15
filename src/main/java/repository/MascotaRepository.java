@@ -56,4 +56,8 @@ public class MascotaRepository {
     public void cargarComboMascotas(JComboBox<String> combo) {
         mascotaDAO.cargarComboMascotas(combo);
     }
+    
+    public int obtenerIdMascotaPorNombre(String nombre) {
+        return mascotaDAO.obtenerIdMascotaPorNombre(nombre);
+    }
 }

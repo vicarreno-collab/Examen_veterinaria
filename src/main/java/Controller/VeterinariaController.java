@@ -104,6 +104,10 @@ public class VeterinariaController {
     public void cargarComboMascotas(JComboBox<String> combo) {
         mascotaRepository.cargarComboMascotas(combo);
     }
+    
+    public int obtenerIdMascotaPorNombre(String nombre) {
+        return mascotaRepository.obtenerIdMascotaPorNombre(nombre);
+    }
 
     // atenciones
     public void selectAtenciones() {
