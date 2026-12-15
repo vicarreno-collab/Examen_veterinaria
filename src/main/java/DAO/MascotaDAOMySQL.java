@@ -101,7 +101,7 @@ public class MascotaDAOMySQL implements MascotaDAO {
                     int idDueno = rs.getInt("id_dueno");
 
 
-                    if ("Perro".equalsIgnoreCase(especie)) {
+                    if ("Perro".equals(especie)) {
                         String raza = rs.getString("raza");
                         String tamano = rs.getString("tamano");
                         

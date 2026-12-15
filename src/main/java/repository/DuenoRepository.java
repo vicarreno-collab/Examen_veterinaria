@@ -52,5 +52,9 @@ public class DuenoRepository {
     public void cargarComboDuenos(JComboBox<String> combo) {
         duenoDAO.cargarComboDuenos(combo);
     }
+    
+    public int obtenerIdDuenoPorNombre(String nombre) {
+        return duenoDAO.obtenerIdDuenoPorNombre(nombre);
+    }
 }
 
