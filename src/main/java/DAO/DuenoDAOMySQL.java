@@ -10,6 +10,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import javax.swing.JComboBox;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
@@ -21,15 +22,16 @@ import model.Dueno;
  */
 public class DuenoDAOMySQL implements DuenoDAO {
     
+    
     @Override
-    public void selectDuenos() {
+    public ArrayList<Dueno> listarDuenos() {
+        ArrayList<Dueno> lista = new ArrayList<>();
         String sql = "SELECT id_duenos, rut, nombre, telefono, correo FROM duenos";
 
         try (Connection con = conectar();
-             Statement stmt = con.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+             PreparedStatement pstmt = con.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
 
-            System.out.println("--- TODOS LOS REGISTROS DE DUEÑOS ---");
             while (rs.next()) {
                 int id = rs.getInt("id_duenos");
                 String rut = rs.getString("rut");
@@ -37,16 +39,19 @@ public class DuenoDAOMySQL implements DuenoDAO {
                 String telefono = rs.getString("telefono");
                 String correo = rs.getString("correo");
 
-                System.out.println("ID: " + id + " | RUT: " + rut + " | Nombre: " + nombre + " | Tel: " + telefono + " | Correo: " + correo);
+                Dueno d = new Dueno(id, rut, nombre, telefono, correo);
+                lista.add(d);
             }
 
         } catch (SQLException e) {
-            System.err.println("Error en selectDuenos: " + e.getMessage());
+            System.err.println("Error al listar dueños: " + e.getMessage());
         }
+        return lista;
     }
     
+    
     @Override
-    public String selectIdDueno(int idBuscado) {
+    public Dueno buscarDuenoPorId(int idBuscado) {
         String sql = "SELECT id_duenos, rut, nombre, telefono, correo FROM duenos WHERE id_duenos = ?";
 
         try (Connection con = conectar();
@@ -55,7 +60,6 @@ public class DuenoDAOMySQL implements DuenoDAO {
             pstmt.setInt(1, idBuscado);
 
             try (ResultSet rs = pstmt.executeQuery()) {
-                System.out.println("--- RESULTADO DE BÚSQUEDA DUEÑO (ID: " + idBuscado + ") ---");
                 if (rs.next()) {
                     int id = rs.getInt("id_duenos");
                     String rut = rs.getString("rut");
@@ -63,17 +67,14 @@ public class DuenoDAOMySQL implements DuenoDAO {
                     String telefono = rs.getString("telefono");
                     String correo = rs.getString("correo");
 
-                    System.out.println("ID: " + id + " | RUT: " + rut + " | Nombre: " + nombre + " | Tel: " + telefono + " | Correo: " + correo);
-                    return "ID: " + id + " | RUT: " + rut + " | Nombre: " + nombre + " | Tel: " + telefono;
-                } else {
-                    System.out.println("No se encontró ningún dueño con el ID " + idBuscado);
+                    return new Dueno(id, rut, nombre, telefono, correo);
                 }
             }
 
         } catch (SQLException e) {
-            System.err.println("Error en selectIdDueno: " + e.getMessage());
+            System.err.println("Error en buscarDuenoPorId: " + e.getMessage());
         }
-        return "No se han encontrado registro con ese ID";
+        return null;
     }
     
     @Override
@@ -158,71 +159,5 @@ public class DuenoDAOMySQL implements DuenoDAO {
         return "No se han encontrado registros con ese ID";
     }
     
-    @Override
-    public void listarDuenos(JTable tabla) {
-        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
-        modelo.setRowCount(0);
-
-        String sql = "SELECT id_duenos, rut, nombre, telefono, correo FROM duenos";
-        try (Connection con = conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql);
-             ResultSet rs = pstmt.executeQuery()) {
-
-            while (rs.next()) {
-                Object[] fila = new Object[5];
-                fila[0] = rs.getInt("id_duenos");
-                fila[1] = rs.getString("rut");
-                fila[2] = rs.getString("nombre");
-                fila[3] = rs.getString("telefono");
-                fila[4] = rs.getString("correo");
-
-                modelo.addRow(fila);
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Error al listar dueños: " + e.getMessage());
-        }
-    }
-    
-    @Override
-    public int obtenerIdDuenoPorNombre(String nombre) {
-        String sql = "SELECT id_duenos FROM duenos WHERE nombre = ?";
-
-        try (Connection con = conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql)) {
-
-            pstmt.setString(1, nombre);
-
-            try (ResultSet rs = pstmt.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getInt("id_duenos");
-                }
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Error en obtenerIdDuenoPorNombre: " + e.getMessage());
-        }
-
-        return 0;
-    }
-    
-    @Override
-    public void cargarComboDuenos(JComboBox<String> combo) {
-        combo.removeAllItems(); 
-        String sql = "SELECT id_duenos, nombre FROM duenos";
-
-        try (Connection con = conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql);
-             ResultSet rs = pstmt.executeQuery()) {
-
-            while (rs.next()) {
-                String nombre = rs.getString("nombre");
-                combo.addItem(nombre);
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Error al cargar combo dueños: " + e.getMessage());
-        }
-    }
 }
 

@@ -6,6 +6,7 @@ package repository;
 
 import DAO.MascotaDAO;
 import DAO.MascotaDAOMySQL;
+import java.util.ArrayList;
 import javax.swing.JComboBox;
 import javax.swing.JTable;
 import model.Mascota;
@@ -21,20 +22,12 @@ public class MascotaRepository {
         this.mascotaDAO = mascotaDAO;
     }
 
-    public MascotaRepository() {
-        this(new MascotaDAOMySQL());
+    public ArrayList<Mascota> listarMascotas() {
+        return mascotaDAO.listarMascotas();
     }
 
-    public void selectMascotas() {
-        mascotaDAO.selectMascotas();
-    }
-
-    public String selectIdMascota(int idBuscado) {
-        return mascotaDAO.selectIdMascota(idBuscado);
-    }
-
-    public Mascota buscarObjetoMascota(int idBuscado) {
-        return mascotaDAO.buscarObjetoMascota(idBuscado);
+    public Mascota buscarMascotaPorId(int idBuscado) {
+        return mascotaDAO.buscarMascotaPorId(idBuscado);
     }
 
     public String insertMascota(Mascota m) {
@@ -47,17 +40,5 @@ public class MascotaRepository {
 
     public String borraPorIdMascota(int idBuscado) {
         return mascotaDAO.borraPorIdMascota(idBuscado);
-    }
-
-    public void listarMascotas(JTable tabla) {
-        mascotaDAO.listarMascotas(tabla);
-    }
-
-    public void cargarComboMascotas(JComboBox<String> combo) {
-        mascotaDAO.cargarComboMascotas(combo);
-    }
-    
-    public int obtenerIdMascotaPorNombre(String nombre) {
-        return mascotaDAO.obtenerIdMascotaPorNombre(nombre);
     }
 }

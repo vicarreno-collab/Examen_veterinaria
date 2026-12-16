@@ -6,6 +6,7 @@ package repository;
 
 import DAO.DuenoDAO;
 import DAO.DuenoDAOMySQL;
+import java.util.ArrayList;
 import javax.swing.JComboBox;
 import javax.swing.JTable;
 import model.Dueno;
@@ -21,16 +22,12 @@ public class DuenoRepository {
         this.duenoDAO = duenoDAO;
     }
 
-    public DuenoRepository() {
-        this(new DuenoDAOMySQL());
+    public ArrayList<Dueno> listarDuenos() {
+        return duenoDAO.listarDuenos();
     }
 
-    public void selectDuenos() {
-        duenoDAO.selectDuenos();
-    }
-
-    public String selectIdDueno(int idBuscado) {
-        return duenoDAO.selectIdDueno(idBuscado);
+    public Dueno buscarDuenoPorId(int idBuscado) {
+        return duenoDAO.buscarDuenoPorId(idBuscado);
     }
 
     public String insertDueno(Dueno d) {
@@ -43,18 +40,6 @@ public class DuenoRepository {
 
     public String borraPorIdDueno(int idBuscado) {
         return duenoDAO.borraPorIdDueno(idBuscado);
-    }
-
-    public void listarDuenos(JTable tabla) {
-        duenoDAO.listarDuenos(tabla);
-    }
-
-    public void cargarComboDuenos(JComboBox<String> combo) {
-        duenoDAO.cargarComboDuenos(combo);
-    }
-    
-    public int obtenerIdDuenoPorNombre(String nombre) {
-        return duenoDAO.obtenerIdDuenoPorNombre(nombre);
     }
 }
 
