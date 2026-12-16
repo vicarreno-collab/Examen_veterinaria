@@ -10,6 +10,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import model.Atencion;
@@ -21,31 +22,35 @@ import model.Atencion;
 public class AtencionDAOMySQL implements AtencionDAO  {
     
     @Override
-    public void selectAtenciones() {
-        String sql = "SELECT id_atenciones, motivo, diagnostico, valor, id_mascota FROM atenciones";
+    public ArrayList<Atencion> listarAtenciones() {
+        ArrayList<Atencion> lista = new ArrayList<>();
+        String sql = "SELECT id_atenciones, motivo, diagnostico, valor, id_mascota, created_at FROM atenciones";
 
         try (Connection con = conectar();
-             Statement stmt = con.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+             PreparedStatement pstmt = con.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
 
-            System.out.println("--- TODOS LOS REGISTROS DE ATENCIONES ---");
             while (rs.next()) {
                 int id = rs.getInt("id_atenciones");
                 String motivo = rs.getString("motivo");
                 String diagnostico = rs.getString("diagnostico");
                 int valor = rs.getInt("valor");
+                int idMascota = rs.getInt("id_mascota");
+                String createdAt = rs.getString("created_at");
 
-                System.out.println("ID: " + id + " | Motivo: " + motivo + " | Diagnóstico: " + diagnostico + " | Valor: $" + valor);
+                Atencion a = new Atencion(id, motivo, diagnostico, valor, idMascota, createdAt);
+                lista.add(a);
             }
 
         } catch (SQLException e) {
-            System.err.println("Error en selectAtenciones: " + e.getMessage());
+            System.err.println("Error al listar atenciones: " + e.getMessage());
         }
+        return lista;
     }
     
     @Override
-    public String selectIdAtencion(int idBuscado) {
-        String sql = "SELECT id_atenciones, motivo, diagnostico, valor, id_mascota FROM atenciones WHERE id_atenciones = ?";
+    public Atencion buscarAtencionPorId(int idBuscado) {
+        String sql = "SELECT id_atenciones, motivo, diagnostico, valor, id_mascota, created_at FROM atenciones WHERE id_atenciones = ?";
 
         try (Connection con = conectar();
              PreparedStatement pstmt = con.prepareStatement(sql)) {
@@ -53,25 +58,24 @@ public class AtencionDAOMySQL implements AtencionDAO  {
             pstmt.setInt(1, idBuscado);
 
             try (ResultSet rs = pstmt.executeQuery()) {
-                System.out.println("--- RESULTADO DE BÚSQUEDA (ID: " + idBuscado + ") ---");
                 if (rs.next()) {
                     int id = rs.getInt("id_atenciones");
                     String motivo = rs.getString("motivo");
                     String diagnostico = rs.getString("diagnostico");
                     int valor = rs.getInt("valor");
+                    int idMascota = rs.getInt("id_mascota");
+                    String createdAt = rs.getString("created_at");
 
-                    System.out.println("ID: " + id + " | Motivo: " + motivo + " | Diagnóstico: " + diagnostico + " | Valor: $" + valor);
-                    return "ID: " + id + " | Motivo: " + motivo + " | Valor: $" + valor;
-                } else {
-                    System.out.println("No se encontró ningún registro con el ID " + idBuscado);
+                    return new Atencion(id, motivo, diagnostico, valor, idMascota, createdAt);
                 }
             }
 
         } catch (SQLException e) {
-            System.err.println("Error en selectIdAtencion: " + e.getMessage());
+            System.err.println("Error en buscarAtencionPorId: " + e.getMessage());
         }
-        return "No se han encontrado registro con ese ID";
+        return null;
     }
+    
     @Override
     public String insertAtencion(Atencion a) {
         String sql = "INSERT INTO atenciones (motivo, diagnostico, valor, id_mascota) VALUES (?, ?, ?, ?)";
@@ -128,6 +132,7 @@ public class AtencionDAOMySQL implements AtencionDAO  {
 
         return "No se han encontrado registros con ese ID";
     }
+    
     @Override
     public String borraPorIdAtencion(int idBuscado) {
         String sql = "DELETE FROM atenciones WHERE id_atenciones = ?";
@@ -152,47 +157,6 @@ public class AtencionDAOMySQL implements AtencionDAO  {
 
         return "No se han encontrado registros con ese ID";
     }
-    @Override
-    public void listarAtenciones(JTable tabla) {
-        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
-        modelo.setRowCount(0);
 
-        String sql = "SELECT id_atenciones, motivo, diagnostico, valor, id_mascota, created_at FROM atenciones";
-        try (Connection con = conectar();
-             PreparedStatement pstmt = con.prepareStatement(sql);
-             ResultSet rs = pstmt.executeQuery()) {
-
-            while (rs.next()) {
-                Object[] fila = new Object[6];
-                fila[0] = rs.getInt("id_atenciones");
-                fila[1] = rs.getString("motivo");
-                fila[2] = rs.getString("diagnostico");
-                fila[3] = rs.getInt("valor");
-                fila[4] = rs.getInt("id_mascota");
-                fila[5] = rs.getString("created_at");
-
-                modelo.addRow(fila);
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Error al listar atenciones: " + e.getMessage());
-        }
-    }
-    @Override
-    public int calcularTotalAtendido() {
-    String sql = "SELECT SUM(valor) FROM atenciones";
-    try (Connection con = conectar();
-         Statement stmt = con.createStatement();
-         ResultSet rs = stmt.executeQuery(sql)) {
-
-        if (rs.next()) {
-            return rs.getInt(1); 
-        }
-
-    } catch (SQLException e) {
-        System.err.println("Error al calcular total atendido: " + e.getMessage());
-    }
-    return 0;
-}
     
 }

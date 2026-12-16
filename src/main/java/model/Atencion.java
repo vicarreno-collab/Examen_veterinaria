@@ -15,6 +15,8 @@ public class Atencion {
     private int valor;
     private int idMascota;
     private String createdAt;
+    
+    private Mascota mascota;
 
     public Atencion() {
     }
@@ -26,6 +28,20 @@ public class Atencion {
         this.valor = valor;
         this.idMascota = idMascota;
         this.createdAt = createdAt;
+    }
+    
+    public Atencion(String motivo, String diagnostico, Mascota mascota) {
+        this.motivo = motivo;
+        this.diagnostico = diagnostico;
+        setMascota(mascota);
+        this.valor = calcularValor();
+    }
+    
+    public int calcularValor() {
+        if (mascota == null) {
+            return 0;
+        }
+        return mascota.calcularCostoConsulta();
     }
 
     public int getIdAtenciones() {
@@ -74,6 +90,17 @@ public class Atencion {
 
     public void setCreatedAt(String createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public Mascota getMascota() {
+        return mascota;
+    }
+
+    public void setMascota(Mascota mascota) {
+        this.mascota = mascota;
+        if (mascota != null) {
+            this.idMascota = mascota.getIdMascota();
+        }
     }
 
     @Override

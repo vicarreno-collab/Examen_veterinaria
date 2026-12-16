@@ -6,6 +6,7 @@ package repository;
 
 import DAO.AtencionDAO;
 import DAO.AtencionDAOMySQL;
+import java.util.ArrayList;
 import javax.swing.JTable;
 import model.Atencion;
 /**
@@ -20,16 +21,23 @@ public class AtencionRepository {
         this.atencionDAO = atencionDAO;
     }
 
-    public AtencionRepository() {
-        this(new AtencionDAOMySQL());
+    public ArrayList<Atencion> listarAtenciones() {
+        return atencionDAO.listarAtenciones();
     }
 
-    public void selectAtenciones() {
-        atencionDAO.selectAtenciones();
+    
+    public ArrayList<Atencion> listarAtencionesDeMascota(int idMascota) {
+        ArrayList<Atencion> lista = new ArrayList<>();
+        for (Atencion a : atencionDAO.listarAtenciones()) {
+            if (a.getIdMascota() == idMascota) {
+                lista.add(a);
+            }
+        }
+        return lista;
     }
 
-    public String selectIdAtencion(int idBuscado) {
-        return atencionDAO.selectIdAtencion(idBuscado);
+    public Atencion buscarAtencionPorId(int idBuscado) {
+        return atencionDAO.buscarAtencionPorId(idBuscado);
     }
 
     public String insertAtencion(Atencion a) {
@@ -44,11 +52,20 @@ public class AtencionRepository {
         return atencionDAO.borraPorIdAtencion(idBuscado);
     }
 
-    public void listarAtenciones(JTable tabla) {
-        atencionDAO.listarAtenciones(tabla);
+    public int calcularTotalAtendido() {
+        return sumarValores(listarAtenciones());
     }
 
-    public int calcularTotalAtendido() {
-        return atencionDAO.calcularTotalAtendido();
+    public int calcularTotalAtendido(int idMascota) {
+        return sumarValores(listarAtencionesDeMascota(idMascota));
     }
+
+    private int sumarValores(ArrayList<Atencion> atenciones) {
+        int total = 0;
+        for (Atencion a : atenciones) {
+            total += a.getValor();
+        }
+        return total;
+    }
+
 }

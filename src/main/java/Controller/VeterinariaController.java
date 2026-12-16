@@ -4,6 +4,7 @@
  */
 package Controller;
 
+import java.util.ArrayList;
 import javax.swing.JComboBox;
 import javax.swing.JTable;
 import model.Atencion;
@@ -31,21 +32,13 @@ public class VeterinariaController {
         this.atencionRepository = atencionRepository;
     }
     
-    public VeterinariaController() {
-        this(
-                new DuenoRepository(),
-                new MascotaRepository(),
-                new AtencionRepository()
-        );
-    }
-    
     // dueños
-    public void selectDuenos() {
-        duenoRepository.selectDuenos();
+    public ArrayList<Dueno> listarDuenos() {
+        return duenoRepository.listarDuenos();
     }
 
-    public String buscarDuenoPorId(int idBuscado) {
-        return duenoRepository.selectIdDueno(idBuscado);
+    public Dueno buscarDuenoPorId(int idBuscado) {
+        return duenoRepository.buscarDuenoPorId(idBuscado);
     }
 
     public String registrarDueno(Dueno d) {
@@ -60,29 +53,13 @@ public class VeterinariaController {
         return duenoRepository.borraPorIdDueno(idBuscado);
     }
 
-    public void listarDuenos(JTable tabla) {
-        duenoRepository.listarDuenos(tabla);
-    }
-
-    public void cargarComboDuenos(JComboBox<String> combo) {
-        duenoRepository.cargarComboDuenos(combo);
-    }
-    
-    public int obtenerIdDuenoPorNombre(String nombre) {
-        return duenoRepository.obtenerIdDuenoPorNombre(nombre);
-    }
-
     // mascota
-    public void selectMascotas() {
-        mascotaRepository.selectMascotas();
-    }
-
-    public String buscarMascotaTextoPorId(int idBuscado) {
-        return mascotaRepository.selectIdMascota(idBuscado);
+    public ArrayList<Mascota> listarMascotas() {
+        return mascotaRepository.listarMascotas();
     }
 
     public Mascota buscarMascotaPorId(int idBuscado) {
-        return mascotaRepository.buscarObjetoMascota(idBuscado);
+        return mascotaRepository.buscarMascotaPorId(idBuscado);
     }
 
     public String registrarMascota(Mascota m) {
@@ -97,25 +74,13 @@ public class VeterinariaController {
         return mascotaRepository.borraPorIdMascota(idBuscado);
     }
 
-    public void listarMascotas(JTable tabla) {
-        mascotaRepository.listarMascotas(tabla);
-    }
-
-    public void cargarComboMascotas(JComboBox<String> combo) {
-        mascotaRepository.cargarComboMascotas(combo);
-    }
-    
-    public int obtenerIdMascotaPorNombre(String nombre) {
-        return mascotaRepository.obtenerIdMascotaPorNombre(nombre);
-    }
-
     // atenciones
-    public void selectAtenciones() {
-        atencionRepository.selectAtenciones();
+    public ArrayList<Atencion> listarAtenciones() {
+        return atencionRepository.listarAtenciones();
     }
 
-    public String buscarAtencionPorId(int idBuscado) {
-        return atencionRepository.selectIdAtencion(idBuscado);
+    public Atencion buscarAtencionPorId(int idBuscado) {
+        return atencionRepository.buscarAtencionPorId(idBuscado);
     }
 
     public String registrarAtencion(Atencion a) {
@@ -129,12 +94,12 @@ public class VeterinariaController {
     public String eliminarAtencionPorId(int idBuscado) {
         return atencionRepository.borraPorIdAtencion(idBuscado);
     }
-
-    public void listarAtenciones(JTable tabla) {
-        atencionRepository.listarAtenciones(tabla);
+    
+     public int calcularTotalAtendido() {
+        return atencionRepository.calcularTotalAtendido();
     }
 
-    public int calcularTotalAtendido() {
-        return atencionRepository.calcularTotalAtendido();
+    public int calcularTotalAtendido(int idMascota) {
+        return atencionRepository.calcularTotalAtendido(idMascota);
     }
 }

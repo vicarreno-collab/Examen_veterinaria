@@ -4,6 +4,7 @@
  */
 package DAO;
 
+import java.util.ArrayList;
 import javax.swing.JComboBox;
 import javax.swing.JTable;
 import model.Mascota;
@@ -14,13 +15,9 @@ import model.Mascota;
  */
 public interface MascotaDAO {
     
-    void selectMascotas();
-    String selectIdMascota(int idBuscado);
-    Mascota buscarObjetoMascota(int idBuscado);
+    ArrayList<Mascota> listarMascotas();
+    Mascota buscarMascotaPorId(int idBuscado);
     String insertMascota(Mascota m);
     String actualizarMascota(Mascota m);
     String borraPorIdMascota(int idBuscado);
-    void listarMascotas(JTable tabla);
-    void cargarComboMascotas(JComboBox<String> combo);
-    int obtenerIdMascotaPorNombre(String nombre);
 }

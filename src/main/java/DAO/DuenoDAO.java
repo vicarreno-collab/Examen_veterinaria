@@ -4,6 +4,7 @@
  */
 package DAO;
 
+import java.util.ArrayList;
 import javax.swing.JComboBox;
 import javax.swing.JTable;
 import model.Dueno;
@@ -14,13 +15,10 @@ import model.Dueno;
  */
 public interface DuenoDAO {
     
-    void selectDuenos();
-    String selectIdDueno(int idBuscado);
+    ArrayList<Dueno> listarDuenos();
+    Dueno buscarDuenoPorId(int idBuscado);
     String insertDueno(Dueno d);
     String actualizarDueno(Dueno d);
     String borraPorIdDueno(int idBuscado);
-    void listarDuenos(JTable tabla);
-    void cargarComboDuenos(JComboBox<String> combo);
-    int obtenerIdDuenoPorNombre(String nombre);
     
 }

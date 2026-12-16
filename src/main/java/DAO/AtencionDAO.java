@@ -4,6 +4,7 @@
  */
 package DAO;
 
+import java.util.ArrayList;
 import javax.swing.JTable;
 import model.Atencion;
 
@@ -13,12 +14,10 @@ import model.Atencion;
  */
 public interface AtencionDAO {
     
-    void selectAtenciones();
-    String selectIdAtencion(int idBuscado);
+    ArrayList<Atencion> listarAtenciones();
+    Atencion buscarAtencionPorId(int idBuscado);
     String insertAtencion(Atencion a);
     String actualizarAtencion(Atencion a);
     String borraPorIdAtencion(int idBuscado);
-    void listarAtenciones(JTable tabla);
-    int calcularTotalAtendido();
     
 }
